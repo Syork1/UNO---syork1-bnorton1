@@ -9,7 +9,7 @@ Deck::Deck() : Deck("standardDeck.csv") {
 
 Deck::Deck(string filename) {
     deck = vector<Card>{};
-    discard = vector<Card>{0};
+    discard = vector<Card>{};
     ifstream fileIn(filename);
     int num, color, count;
     char comma;
