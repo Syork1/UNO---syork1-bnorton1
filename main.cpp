@@ -8,8 +8,8 @@ using namespace std;
 int getIntFromUser();
 
 int main() {
-    const unsigned int STARTING_HAND_SIZE = 7;
-    int currentPlayerIndex = 0;
+    constexpr unsigned int STARTING_HAND_SIZE = 7;
+    unsigned long currentPlayerIndex = 0;
     bool reversed = false; // true if reversed
     bool winner = false; // true if somebody won
 
@@ -40,7 +40,7 @@ int main() {
             winner = true;
         }
 
-        if (!reversed && (currentPlayerIndex < players.size() - 1)) {
+        if (!reversed && currentPlayerIndex < players.size() - 1) {
             ++currentPlayerIndex;
         } else if (!reversed) {
             currentPlayerIndex = 0;
