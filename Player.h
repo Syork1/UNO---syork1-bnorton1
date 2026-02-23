@@ -16,7 +16,6 @@ class Player {
 public:
     static bool skipped; //if true, next person's turn will be skipped
     static int cardsToDraw; //at the beginning of the next turn, the active player draws this many cards
-    static string playerName; //Player's name
 
     vector<Card> hand;
     Deck& deck;
@@ -27,7 +26,7 @@ public:
      * Modifies:
      * Effects: draws a number of cards equal to StartingHandSize and selects deck to draw from
      */
-    Player(Deck& deck, int StartingHandSize, string name);
+    Player(Deck& deck, int StartingHandSize);
 
     /*
      * drawCard
@@ -44,7 +43,7 @@ public:
      * Effects: Prints hand, allows you to draw new cards
      * and allows you to play one card (if not skipped).
      */
-    void takeTurn();
+    void takeTurn(unsigned long playerNum);
 
     /*
      * getHandSize
@@ -53,14 +52,6 @@ public:
      * Effects: returns hand size
      */
     int getHandSize();
-
-    /*
-     * getPlayerName
-     * Requires:
-     * Modifies:
-     * Effects: returns player's name
-     */
-    string getPlayerName();
 
 protected:
 

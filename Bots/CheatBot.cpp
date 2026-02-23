@@ -4,10 +4,10 @@
 
 #include "CheatBot.h"
 
-void CheatBot::takeTurn() {
+void CheatBot::takeTurn(unsigned long playerNum) {
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);
-        cout << playerName <<  " drew " << cardsToDraw << " cards!" << endl;
+        cout << "Player " << playerNum <<  " drew " << cardsToDraw << " cards!" << endl;
         cardsToDraw = 0;
     }
 
@@ -110,14 +110,14 @@ void CheatBot::takeTurn() {
                 break;
             }
         }
-        cout << playerName << " played a " << playedCard.getColor() << " " <<
+        cout << "Player " << playerNum << " played a " << playedCard.getColor() << " " <<
             playedCard.getNumber() << "!" << endl;
         deck.playCard(playedCard);
 
 
 
     } else {
-        cout << playerName << " was skipped!" << endl;
+        cout << "Player " << playerNum << " was skipped!" << endl;
         skipped = false;
     }
 }

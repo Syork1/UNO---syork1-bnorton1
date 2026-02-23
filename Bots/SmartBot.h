@@ -19,7 +19,7 @@ public:
      * Effects: Plays a card of the non-wild
      * color you have the most of, or a wild card if it's all you have left.
      */
-    void takeTurn();
+    void takeTurn(unsigned long playerNum);
 
 private:
 

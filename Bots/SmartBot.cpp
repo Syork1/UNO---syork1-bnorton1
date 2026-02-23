@@ -4,13 +4,13 @@
 
 #include "SmartBot.h"
 
-void SmartBot::takeTurn() {
+void SmartBot::takeTurn(unsigned long playerNum) {
     //iterate through hand, checking if each card is playable and choosing the best one to play
     //(look up the best way to play uno strategically)
     //if it has no playable cards, draws cards until it has one
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);
-        cout << playerName <<  " drew " << cardsToDraw << " cards!" << endl;
+        cout << "Player " << playerNum <<  " drew " << cardsToDraw << " cards!" << endl;
         cardsToDraw = 0;
     }
 
@@ -106,14 +106,14 @@ void SmartBot::takeTurn() {
                 break;
             }
         }
-        cout << playerName << " played a " << playedCard.getColor() << " " <<
+        cout << "Player " << playerNum << " played a " << playedCard.getColor() << " " <<
             playedCard.getNumber() << "!" << endl;
         deck.playCard(playedCard);
 
 
 
     } else {
-        cout << playerName << " was skipped!" << endl;
+        cout << "Player " << playerNum << " was skipped!" << endl;
         skipped = false;
     }
 }

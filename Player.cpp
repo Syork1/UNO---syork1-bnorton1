@@ -6,11 +6,9 @@
 
 bool Player::skipped = false;
 int Player::cardsToDraw = 0;
-string Player::playerName = "";
 
-Player::Player(Deck& deck, int StartingHandSize, string name) : deck(deck) {
+Player::Player(Deck& deck, int StartingHandSize) : deck(deck) {
     drawCard(StartingHandSize);
-    playerName = name;
 }
 
 void Player::drawCard(int amount) {
@@ -19,7 +17,8 @@ void Player::drawCard(int amount) {
     }
 }
 
-void Player::takeTurn() {
+void Player::takeTurn(unsigned long playerNum) {
+    cout << "Player " << index << "'s turn" << endl;
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);
         cout << "You drew " << cardsToDraw << " cards!" << endl;
@@ -69,10 +68,6 @@ int Player::getPlayableCard() {
 
 int Player::getHandSize() {
     return hand.size();
-}
-
-string Player::getPlayerName() {
-    return playerName;
 }
 
 void Player::showHand() {

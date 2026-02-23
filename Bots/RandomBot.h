@@ -17,7 +17,7 @@ public:
      * Effects: If hand has no playable cards, draws cards until it does.
      * Plays a random card in hand.
      */
-    void takeTurn();
+    void takeTurn(unsigned long playerNum);
 
     void activateCardEffects(Card card);
 

@@ -4,14 +4,14 @@
 
 #include "DumbBot.h"
 
-void DumbBot::takeTurn() {
+void DumbBot::takeTurn(unsigned long playerNum) {
 //iterate through hand, checking if each card is playable and choosing one to play
 //(idk what is the worst way to play uno so we should look that up - maybe use best card first?)
 //has a chance (25%?) to draw a card instead and reroll this chance
 //if it has no playable cards, draws cards until it has one then rolls the chance to draw
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);
-        cout << playerName <<  " drew " << cardsToDraw << " cards!" << endl;
+        cout << "Player " << playerNum <<  " drew " << cardsToDraw << " cards!" << endl;
         cardsToDraw = 0;
     }
 
@@ -32,7 +32,7 @@ void DumbBot::takeTurn() {
         }
 
         while ((rand() % 10) == 0) { // 10% chance to draw a card and reroll this chance
-            cout << playerName <<  " accidentally drew a card" << endl;
+            cout << "Player " << playerNum <<  " accidentally drew a card" << endl;
             drawCard(1);
         }
 
@@ -117,14 +117,14 @@ void DumbBot::takeTurn() {
             }
         }
 
-        cout << playerName << " played a " << playedCard.getColor() << " " <<
+        cout << "Player " << playerNum << " played a " << playedCard.getColor() << " " <<
             playedCard.getNumber() << "!" << endl;
         deck.playCard(playedCard);
 
 
 
     } else {
-        cout << playerName << " was skipped!" << endl;
+        cout << "Player " << playerNum << " was skipped!" << endl;
         skipped = false;
     }
 

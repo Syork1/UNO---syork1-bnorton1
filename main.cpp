@@ -5,7 +5,7 @@
 
 using namespace std;
 
-int getIntFromUser();
+int getIntFromUser(const string& message, const int& low, const int& high);
 
 int main() {
     constexpr unsigned int STARTING_HAND_SIZE = 7;
@@ -19,15 +19,19 @@ int main() {
     //TODO: Add the option to make a custom deck?
     //TODO: Add the option to export deck settings?
     // int numPlayers = getIntFromUser("How many players do you have? Please enter a positive integer: ", 0, )
-    Player p1(deck, STARTING_HAND_SIZE, "p1");
-    Player p2(deck, STARTING_HAND_SIZE, "p2");
+    // Player p1(deck, STARTING_HAND_SIZE, "p1");
+    // Player p2(deck, STARTING_HAND_SIZE, "p2");
 
     // TODO: add a way to have more players - either from config file or prompt user
-    vector<Player> players = {p1, p2};
+    int numPlayers = getIntFromUser("How many players are there? Please enter an integer: ", 0, deck.getNumCards()/7 - 1);
+    vector<Player> players = {};
+    for (int i = 0; i < numPlayers; ++i) {
+        players.push_back(Player(deck, STARTING_HAND_SIZE));
+    }
 
 
     while (!winner) {
-        players[currentPlayerIndex].takeTurn();
+        players[currentPlayerIndex].takeTurn(currentPlayerIndex + 1);
 
         if (deck.getCurrent().getNumber() == Card::Reverse && players.size() > 2) {
             reversed = !reversed;
@@ -36,7 +40,7 @@ int main() {
         }
 
         if (players[currentPlayerIndex].getHandSize() == 0) {
-            cout << players[currentPlayerIndex].getPlayerName() << " wins!" << endl;
+            cout << "Player" << currentPlayerIndex + 1 << " wins!" << endl;
             winner = true;
         }
 
@@ -55,7 +59,7 @@ int main() {
     return 0;
 }
 
-int getIntFromUser(string message, int low, int high) {
+int getIntFromUser(const string& message, const int& low, const int& high) {
     int num;
     string input;
     while (true) {

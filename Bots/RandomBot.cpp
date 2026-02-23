@@ -4,13 +4,13 @@
 
 #include "RandomBot.h"
 
-void RandomBot::takeTurn() {
+void RandomBot::takeTurn(unsigned long playerNum) {
     //iterate through hand, checking if each card is playable and choosing a random playable card
     //if it has no playable cards, draws cards until it does then plays that one
 
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);
-        cout << playerName <<  " drew " << cardsToDraw << " cards!" << endl;
+        cout << "Player " << playerNum <<  " drew " << cardsToDraw << " cards!" << endl;
         cardsToDraw = 0;
     }
 
@@ -31,14 +31,14 @@ void RandomBot::takeTurn() {
         Card playedCard = hand[playableCardIndexes[index]];
         hand.erase(hand.begin() + playableCardIndexes[index]);
 
-        cout << playerName << " played a " << playedCard.getColor() << " " <<
+        cout << "Player " << playerNum << " played a " << playedCard.getColor() << " " <<
             playedCard.getNumber() << "!" << endl;
         deck.playCard(playedCard);
 
 
 
     } else {
-        cout << playerName << " was skipped!" << endl;
+        cout << "Player " << playerNum << " was skipped!" << endl;
         skipped = false;
     }
 }

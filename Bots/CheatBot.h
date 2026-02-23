@@ -18,7 +18,7 @@ public:
      * its hand, and a 90% chance to draw a card and repeat as usual. Plays a card of the non-wild
      * color you have the most of, or a wild card if it's all you have left.
      */
-    void takeTurn();
+    void takeTurn(unsigned long playerNum);
 
 private:
 
