@@ -9,7 +9,7 @@ Deck::Deck() : Deck("standardDeck.csv") {
 
 Deck::Deck(string filename) {
     deck = vector<Card>{};
-    discard = vector<Card>{0};
+    discard = vector<Card>{};
     ifstream fileIn(filename);
     int num, color, count;
     char comma;
@@ -98,7 +98,7 @@ string Deck::randomBinaryString() { // Ben's randomization method
     return binStr;
 }
 
-vector<Card> cardShuffle(vector<Card> inputVec) {
+vector<Card> Deck::cardShuffle(vector<Card> inputVec) {
         if (inputVec.size() <= 1) return inputVec;
         // Generate a random string of 0s and 1s
         string binStr = randomBinaryString();

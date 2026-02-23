@@ -28,10 +28,12 @@ class Deck {
     unsigned seed;
 
     // Helper methods
-    string randomBinaryString(); // for shuffle
-    vector<Card> cardShuffle(vector<Card> inputVec); // also for shuffle lol
+
 
 public:
+
+    string randomBinaryString(); // for shuffle
+    vector<Card> cardShuffle(vector<Card> inputVec); // also for shuffle lol
     /*
      * Constructor
      * Requires:
