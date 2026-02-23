@@ -31,6 +31,9 @@ class Deck {
 
 
 public:
+
+    string randomBinaryString(); // for shuffle
+    vector<Card> cardShuffle(vector<Card> inputVec); // also for shuffle lol
     /*
      * Constructor
      * Requires:
