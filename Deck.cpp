@@ -13,13 +13,16 @@ Deck::Deck(string filename) {
     ifstream fileIn(filename);
     int num, color, count;
     char comma;
-    string newLine;
+    string stuff;
     while (fileIn && fileIn.peek() != EOF) {
-        fileIn >> num >> comma;
-        cout << num << endl;
-        fileIn >> color >> comma;
-        fileIn >> count;
-        getline(fileIn, newLine);
+        // fileIn >> num >> comma;
+        // cout << num << endl;
+        // fileIn >> color >> comma;
+        // fileIn >> count;
+        // getline(fileIn, newLine);
+        getline(fileIn, stuff);
+        stringstream ds(stuff);
+        ds >> num >> comma >> color >> comma >> count;
         for (int i = 0; i == count; ++i) {
             deck.push_back({Card(num, color)});
         }

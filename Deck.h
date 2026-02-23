@@ -11,11 +11,13 @@
 #include <random>
 #include <iostream>
 #include <fstream>
+#include <sstream>
 #include <algorithm>
 
 #include "Card.h"
 
-using std::vector, std::string, std::ifstream, std::default_random_engine, std::random_device, std::cout, std::endl, std::shuffle;
+using std::vector, std::string, std::ifstream, std::default_random_engine, std::random_device,
+      std::stringstream, std::cout, std::endl, std::shuffle;
 
 
 class Deck {
