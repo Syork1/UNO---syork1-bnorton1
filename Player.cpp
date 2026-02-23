@@ -18,7 +18,7 @@ void Player::drawCard(int amount) {
 }
 
 void Player::takeTurn(unsigned long playerNum) {
-    cout << "Player " << index << "'s turn" << endl;
+    cout << "Player " << playerNum << "'s turn" << endl;
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);
         cout << "You drew " << cardsToDraw << " cards!" << endl;

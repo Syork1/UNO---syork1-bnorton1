@@ -18,14 +18,13 @@
 #include "Card.h"
 
 using std::vector, std::string, std::ifstream, std::default_random_engine, std::random_device,
-      std::stringstream, std::cout, std::endl, std::shuffle, std::chrono::system_clock;
+      std::stringstream, std::cout, std::endl, std::chrono::system_clock;
 
 
 class Deck {
     vector<Card> deck;
     vector<Card> discard;
     Card current;
-    unsigned seed;
 
     // Helper methods
 

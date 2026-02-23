@@ -23,7 +23,7 @@ Deck::Deck(string filename) {
         getline(fileIn, stuff);
         stringstream ds(stuff);
         ds >> num >> comma >> color >> comma >> count;
-        for (int i = 0; i == count; ++i) {
+        for (int i = 0; i < count; ++i) {
             deck.push_back({Card(num, color)});
         }
 
@@ -31,7 +31,6 @@ Deck::Deck(string filename) {
     discard.push_back(deck[deck.size()-1]);
     deck.pop_back();
     current = discard[0];
-    seed = rand();
 
 }
 
