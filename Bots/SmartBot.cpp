@@ -1,0 +1,132 @@
+//
+// Created by Ben Norton on 2/22/26.
+//
+
+#include "SmartBot.h"
+
+void SmartBot::takeTurn() {
+    //iterate through hand, checking if each card is playable and choosing the best one to play
+    //(look up the best way to play uno strategically)
+    //if it has no playable cards, draws cards until it has one
+    if (cardsToDraw>0) {
+        drawCard(cardsToDraw);
+        cout << playerName <<  " drew " << cardsToDraw << " cards!" << endl;
+        cardsToDraw = 0;
+    }
+
+    if (!skipped) {
+        while (playableCardIndexes.empty()) { // while there are no playable cards,
+
+            for (int i = 0; i < hand.size(); ++i) { // add all playable cards to a playableCards
+                if (hand[i].playable(deck.getCurrent())) {
+                    playableCardIndexes.push_back(i);
+                }
+            }
+            if (!playableCardIndexes.empty()) { // if there are no playable cards, draw a card
+                drawCard(1);
+            }
+        }
+        Card playedCard;
+        bool cardPlayed = false;
+
+
+
+        int reds = 0;
+        int yellows = 0;
+        int greens = 0;
+        int blues = 0;
+
+        for (int i : playableCardIndexes) {
+            switch (hand[i].getColor()) {
+                case 0: {
+                    reds++;
+                    break;
+                }
+                case 1: {
+                    yellows++;
+                    break;
+                }
+                case 2: {
+                    greens++;
+                    break;
+                }
+                case 3: {
+                    blues++;
+                    break;
+                }
+            }
+        }
+
+
+        if (reds >= yellows && reds >= greens && reds >= blues) {
+            for (int i : playableCardIndexes) {
+                if (hand[i].getColor() == Card::Red && !cardPlayed) {
+                    playedCard = hand[playableCardIndexes[i]];
+                    hand.erase(hand.begin() + playableCardIndexes[i]);
+                    cardPlayed = true;
+                }
+            }
+        }
+
+        else if (yellows >= reds && yellows >= greens && yellows >= blues) {
+            for (int i : playableCardIndexes) {
+                if (hand[i].getColor() == Card::Yellow && !cardPlayed) {
+                    playedCard = hand[playableCardIndexes[i]];
+                    hand.erase(hand.begin() + playableCardIndexes[i]);
+                    cardPlayed = true;
+                }
+            }
+        }
+
+        else if (greens >= reds && greens >= yellows && greens >= blues) {
+            for (int i : playableCardIndexes) {
+                if (hand[i].getColor() == Card::Green && !cardPlayed) {
+                    playedCard = hand[playableCardIndexes[i]];
+                    hand.erase(hand.begin() + playableCardIndexes[i]);
+                    cardPlayed = true;
+                }
+            }
+        }
+
+        else if (blues >= reds && blues >= yellows && blues >= greens) {
+            for (int i : playableCardIndexes) {
+                if (hand[i].getColor() == Card::Blue && !cardPlayed) {
+                    playedCard = hand[playableCardIndexes[i]];
+                    hand.erase(hand.begin() + playableCardIndexes[i]);
+                    cardPlayed = true;
+                }
+            }
+        }
+
+        for (int i : playableCardIndexes) { // if hand has a wild card, play it.
+            if (hand[i].getColor() == Card::Wild) {
+                playedCard = hand[playableCardIndexes[i]];
+                hand.erase(hand.begin() + playableCardIndexes[i]);
+                cardPlayed = true;
+                break;
+            }
+        }
+        cout << playerName << " played a " << playedCard.getColor() << " " <<
+            playedCard.getNumber() << "!" << endl;
+        deck.playCard(playedCard);
+
+
+
+    } else {
+        cout << playerName << " was skipped!" << endl;
+        skipped = false;
+    }
+}
+
+void SmartBot::activateCardEffects(Card card) {
+    if (card.getNumber() == Card::Skip || card.getNumber() == Card::Reverse) {
+        //TODO: actually implement reverses (in 2 player they do the same thing as skips)
+        skipped = true;
+    } else if (card.getNumber() == Card::DrawTwo || card.getNumber() == Card::DrawFour) {
+        //set CardsToDraw to 2 if draw 2 was played, or 4 if draw 4 was played.
+        cardsToDraw = card.getNumber() - 10;  //TODO: make this less stupid if you want
+    }
+    if (card.getColor() == Card::Wild) {
+        card.setColor(rand() % 4);
+    }
+}
