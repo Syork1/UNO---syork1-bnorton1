@@ -10,21 +10,19 @@ Deck::Deck() : Deck("standardDeck.csv") {
 Deck::Deck(string filename) {
     deck = vector<Card>{};
     discard = vector<Card>{};
-    ifstream fileIn(filename);
-    int num, color, count;
-    char comma;
-    string stuff;
-    while (fileIn && fileIn.peek() != EOF) {
-        // fileIn >> num >> comma;
-        // cout << num << endl;
-        // fileIn >> color >> comma;
-        // fileIn >> count;
-        // getline(fileIn, newLine);
-        getline(fileIn, stuff);
+    ifstream fileIn;
+    string stuff, val, temp;
+    vector<string> row;
+    filename = "../Decks/" + filename;
+    fileIn.open(filename);
+    while (getline(fileIn, stuff)) {
         stringstream ds(stuff);
-        ds >> num >> comma >> color >> comma >> count;
-        for (int i = 0; i < count; ++i) {
-            deck.push_back({Card(num, color)});
+        while (getline(ds, val, ','))
+        {
+            row.push_back(val);
+        }
+        for (int i = 0; i < stoi(row[2]); ++i) {
+            deck.push_back({Card(stoi(row[0]), stoi(row[1]))});
         }
 
     }
