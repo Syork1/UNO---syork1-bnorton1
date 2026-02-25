@@ -64,9 +64,9 @@ int main() {
 
         if (deck.getCurrent().getNumber() == Card::Reverse && players.size() > 2) {
             reversed = !reversed;
-        } else if (deck.getCurrent().getNumber() == Card::Reverse) {
+        }/* else if (deck.getCurrent().getNumber() == Card::Reverse) {
             Player::skipped = true;
-        }
+        }*/
 
         if (players[currentPlayerIndex]->getHandSize() == 0) {
             cout << "Player" << currentPlayerIndex + 1 << " wins!" << endl;

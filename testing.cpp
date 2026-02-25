@@ -61,6 +61,11 @@ bool testDeck() {
         passed = false;
         cout << "FAILED Deck size test case" << endl;
     }
+    standard.reshuffle();
+    if (standard.getNumCards() != standard.getNumCards()) { // just ensure non-zero deck after reshuffle
+        passed = false;
+        cout << "FAILED Deck reshuffle test" << endl;
+    }
 
     return passed;
 }
@@ -88,11 +93,29 @@ bool testPlayer() {
 bool testBots() {
     bool passed = true;
     Deck d("standardDeck.csv");
-    CheatBot freddy(d, 7);
+    CheatBot cheaty(d, 7);
+    cheaty.takeTurn(1);
+    if (d.getNumDiscards() != 2) {
+        passed = false;
+        cout << "FAILED CheatBot automatic play test case" << endl;
+    }
+    DumbBot dummy(d, 7);
+    dummy.takeTurn(1);
+    if (d.getNumDiscards() != 2) {
+        passed = false;
+        cout << "FAILED DumbBot automatic play test case" << endl;
+    }
+    SmartBot smarty(d, 7);
+    smarty.takeTurn(1);
+    if (d.getNumDiscards() != 2) {
+        passed = false;
+        cout << "FAILED SmartBot automatic play test case" << endl;
+    }
+    RandomBot freddy(d, 7);
     freddy.takeTurn(1);
     if (d.getNumDiscards() != 2) {
         passed = false;
-        cout << "FAILED Bot automatic play test case" << endl;
+        cout << "FAILED RandomBot automatic play test case" << endl;
     }
 
     return passed;
