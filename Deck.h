@@ -22,17 +22,18 @@ using std::vector, std::string, std::ifstream, std::default_random_engine, std::
 
 
 class Deck {
+private:
     vector<Card> deck;
     vector<Card> discard;
     Card current;
 
     // Helper methods
-
+    string randomBinaryString(); // for shuffle
+    vector<Card> cardShuffle(vector<Card> inputVec); // also for shuffle lol
 
 public:
 
-    string randomBinaryString(); // for shuffle
-    vector<Card> cardShuffle(vector<Card> inputVec); // also for shuffle lol
+
     /*
      * Constructor
      * Requires:

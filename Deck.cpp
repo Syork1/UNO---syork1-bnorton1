@@ -15,7 +15,8 @@ Deck::Deck(string filename) {
     vector<string> row;
     filename = "../Decks/" + filename;
     fileIn.open(filename);
-    while (getline(fileIn, stuff)) {
+    while (fileIn && fileIn.peek() != EOF) {
+        getline(fileIn, stuff);
         stringstream ds(stuff);
         while (getline(ds, val, ','))
         {
@@ -24,8 +25,10 @@ Deck::Deck(string filename) {
         for (int i = 0; i < stoi(row[2]); ++i) {
             deck.push_back({Card(stoi(row[0]), stoi(row[1]))});
         }
+        row.clear();
 
     }
+    deck = cardShuffle(deck);
     discard.push_back(deck[deck.size()-1]);
     deck.pop_back();
     current = discard[0];
@@ -46,7 +49,7 @@ Card Deck::getCurrent() const {
     return current;
 }
 
-void Deck::reshuffle(){  //TODO: make reshuffle work properly
+void Deck::reshuffle(){
     // deck.insert(deck.end(), discard.begin(), discard.end());
     deck = cardShuffle(discard);
     discard.clear();
@@ -161,6 +164,10 @@ vector<Card> Deck::cardShuffle(vector<Card> inputVec) {
                     }
                     ++bit;
                 }
+            }
+            for (int k = 0; k < vec.size() / 4; ++k) {
+                vec.push_back(vec[0]);
+                vec.erase(vec.begin());
             }
         }
 

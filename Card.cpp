@@ -31,7 +31,7 @@ void Card::setColor(int color) {
         this->color = color;
 }
 
-bool Card::playable (const Card& c) {
+bool Card::playable(const Card& c) {
         return (c.number == number || c.color == color || (color == Wild));
 }
 

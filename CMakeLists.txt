@@ -19,3 +19,20 @@ add_executable(M2OEP_bnorton1_syork1
         Bots/DumbBot.h
         Bots/CheatBot.cpp
         Bots/CheatBot.h)
+
+add_executable(Test
+        testing.cpp
+        Card.cpp
+        Card.h
+        Deck.cpp
+        Deck.h
+        Player.cpp
+        Player.h
+        Bots/RandomBot.cpp
+        Bots/RandomBot.h
+        Bots/SmartBot.cpp
+        Bots/SmartBot.h
+        Bots/DumbBot.cpp
+        Bots/DumbBot.h
+        Bots/CheatBot.cpp
+        Bots/CheatBot.h)

@@ -33,6 +33,8 @@ int main() {
     while (!winner) {
         players[currentPlayerIndex].takeTurn(currentPlayerIndex + 1);
 
+        if (deck.getNumCards() == 0) deck.reshuffle();
+
         if (deck.getCurrent().getNumber() == Card::Reverse && players.size() > 2) {
             reversed = !reversed;
         } else if (deck.getCurrent().getNumber() == Card::Reverse) {
