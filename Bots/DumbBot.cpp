@@ -118,8 +118,7 @@ void DumbBot::takeTurn(unsigned long playerNum) {
             }
         }
 
-        cout << "Player " << playerNum << " played a " << playedCard.getColor() << " " <<
-            playedCard.getNumber() << "!" << endl;
+        cout << "Player " << playerNum << " played a " << playedCard << " !" << endl;
         deck.playCard(playedCard);
 
 

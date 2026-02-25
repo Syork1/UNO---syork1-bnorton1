@@ -33,8 +33,7 @@ void RandomBot::takeTurn(unsigned long playerNum) {
         Card playedCard = hand[playableCardIndexes[index]];
         hand.erase(hand.begin() + playableCardIndexes[index]);
 
-        cout << "Player " << playerNum << " played a " << playedCard.getColor() << " " <<
-            playedCard.getNumber() << "!" << endl;
+        cout << "Player " << playerNum << " played a " << playedCard << " !" << endl;
         deck.playCard(playedCard);
 
 
