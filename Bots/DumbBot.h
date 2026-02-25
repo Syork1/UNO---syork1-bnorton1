@@ -12,6 +12,8 @@
 class DumbBot : public Player{
 public:
 
+    DumbBot(Deck& deck, int startingHandSize);
+
     /*
      * takeTurn
      * Requires: nothing
@@ -21,7 +23,7 @@ public:
      */
     void takeTurn(unsigned long playerNum);
 
-    DumbBot(Deck& deck, int startingHandSize);
+
 
 private:
 

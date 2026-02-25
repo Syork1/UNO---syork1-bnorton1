@@ -34,6 +34,7 @@ void Player::takeTurn(unsigned long playerNum) {
         activateCardEffects(playedCard);
         deck.playCard(playedCard);
 
+
     } else {
         cout << "You've been skipped!" << endl;
         skipped = false;
@@ -91,10 +92,11 @@ int Player::getPlayableColor() {
         stringstream ss(input);
 
         if (ss >> number && number < 4 && number >= 0) {  //checks if input is valid int
+            cout <<"dfdfd";
             return number;
             }
         if (input.empty()) {
-            cout << "No input. Enter a color (0-4): ";
+            cout << "No input. Enter a color (0-3): ";
         } else {
             cout << "Invalid input. Enter the index of a playable color: ";
         }
@@ -102,7 +104,7 @@ int Player::getPlayableColor() {
     }
 }
 
-void Player::activateCardEffects(Card card) {
+void Player::activateCardEffects(Card& card) {
     if (card.getNumber() == Card::Skip) {
         skipped = true;
     } else if (card.getNumber() == Card::DrawTwo || card.getNumber() == Card::DrawFour) {
