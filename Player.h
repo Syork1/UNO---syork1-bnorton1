@@ -43,7 +43,7 @@ public:
      * Effects: Prints hand, allows you to draw new cards
      * and allows you to play one card (if not skipped).
      */
-    void takeTurn(unsigned long playerNum);
+    virtual void takeTurn(unsigned long playerNum);
 
     /*
      * getHandSize
@@ -86,7 +86,7 @@ protected:
      * Modifies:
      * Effects: Activates a played card's effect (i.e. draw 2, skip, etc).
      */
-    void activateCardEffects(Card& card);
+    virtual void activateCardEffects(Card& card);
 };
 
 

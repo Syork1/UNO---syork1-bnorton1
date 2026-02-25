@@ -21,7 +21,7 @@ public:
      * Effects: 10% chance to draw a card and repeat this chance at the start of its turn.
      * Plays wild cards first, then the color you have the least of.
      */
-    void takeTurn(unsigned long playerNum);
+    void takeTurn(unsigned long playerNum) override;
 
 
 
@@ -35,7 +35,7 @@ private:
      * Modifies: nothing
      * Effects: activates the effects of a played skip, reverse, draw 2, or draw 4.
      */
-    void activateCardEffects(Card card);
+    void activateCardEffects(Card& card) override;
 };
 
 

@@ -129,13 +129,12 @@ void DumbBot::takeTurn(unsigned long playerNum) {
 
 }
 
-void DumbBot::activateCardEffects(Card card) {
-    if (card.getNumber() == Card::Skip || card.getNumber() == Card::Reverse) {
-        //TODO: actually implement reverses (in 2 player they do the same thing as skips)
+void DumbBot::activateCardEffects(Card& card) {
+    if (card.getNumber() == Card::Skip) {
         skipped = true;
     } else if (card.getNumber() == Card::DrawTwo || card.getNumber() == Card::DrawFour) {
         //set CardsToDraw to 2 if draw 2 was played, or 4 if draw 4 was played.
-        cardsToDraw = card.getNumber() - 10;  //TODO: make this less stupid if you want
+        cardsToDraw = card.getNumber() - 10;
     }
     if (card.getColor() == Card::Wild) {
         card.setColor(rand() % 4);

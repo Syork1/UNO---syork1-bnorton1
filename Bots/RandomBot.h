@@ -17,9 +17,9 @@ public:
      * Effects: If hand has no playable cards, draws cards until it does.
      * Plays a random card in hand.
      */
-    void takeTurn(unsigned long playerNum);
+    void takeTurn(unsigned long playerNum) override;
 
-    void activateCardEffects(Card card);
+    void activateCardEffects(Card& card) override;
 
     RandomBot(Deck& deck, int startingHandSize);
 

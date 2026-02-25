@@ -18,7 +18,7 @@ public:
      * its hand, and a 90% chance to draw a card and repeat as usual. Plays a card of the non-wild
      * color you have the most of, or a wild card if it's all you have left.
      */
-    void takeTurn(unsigned long playerNum);
+    void takeTurn(unsigned long playerNum) override;
 
     CheatBot(Deck& deck, int startingHandSize);
 
@@ -32,7 +32,7 @@ private:
      * Modifies: nothing
      * Effects: activates the effects of a played skip, reverse, draw 2, or draw 4.
      */
-    void activateCardEffects(Card card);
+    void activateCardEffects(Card& card) override;
 };
 
 

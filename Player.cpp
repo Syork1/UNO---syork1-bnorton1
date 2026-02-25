@@ -92,7 +92,6 @@ int Player::getPlayableColor() {
         stringstream ss(input);
 
         if (ss >> number && number < 4 && number >= 0) {  //checks if input is valid int
-            cout <<"dfdfd";
             return number;
             }
         if (input.empty()) {

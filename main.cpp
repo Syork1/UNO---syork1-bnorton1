@@ -29,23 +29,23 @@ int main() {
 
     // TODO: add a way to have more players - either from config file or prompt user
     int numPlayers = getIntFromUser("How many players are there? Please enter an integer: ", 0, deck.getNumCards()/7 - 1);
-    vector<Player> players = {};
+    vector<Player*> players = {};
     for (int i = 0; i < numPlayers; ++i) {
-        players.push_back(Player(deck, STARTING_HAND_SIZE));
+        players.push_back(new Player(deck, STARTING_HAND_SIZE));
     }
     int botsNeeded = 0;
     if (numPlayers <2) botsNeeded = MIN_TOTAL_PLAYERS - numPlayers;
     int numBots = getIntFromUser("How many bots would you like? Please enter an integer: ", botsNeeded, deck.getNumCards()/7 - 1 - numPlayers);
     for (int i = 0; i < numBots; ++i) {
         int botType = getIntFromUser("What kind of bot do you want? Smart [0], Dumb [1], Random [2], or Cheat [3]: ", 0, 3);
-        if (botType == 0) players.push_back(SmartBot(deck, STARTING_HAND_SIZE));
-        if (botType == 1) players.push_back(DumbBot(deck, STARTING_HAND_SIZE));
-        if (botType == 2) players.push_back(RandomBot(deck, STARTING_HAND_SIZE));
-        else players.push_back(CheatBot(deck, STARTING_HAND_SIZE));
+        if (botType == 0) players.push_back(new SmartBot(deck, STARTING_HAND_SIZE));
+        else if (botType == 1) players.push_back(new DumbBot(deck, STARTING_HAND_SIZE));
+        else if (botType == 2) players.push_back(new RandomBot(deck, STARTING_HAND_SIZE));
+        else players.push_back(new CheatBot(deck, STARTING_HAND_SIZE));
     }
 
     while (!winner) {
-        players[currentPlayerIndex].takeTurn(currentPlayerIndex + 1);
+        players[currentPlayerIndex]->takeTurn(currentPlayerIndex + 1);
 
         if (deck.getNumCards() == 0) deck.reshuffle();
 
@@ -55,7 +55,7 @@ int main() {
             Player::skipped = true;
         }
 
-        if (players[currentPlayerIndex].getHandSize() == 0) {
+        if (players[currentPlayerIndex]->getHandSize() == 0) {
             cout << "Player" << currentPlayerIndex + 1 << " wins!" << endl;
             winner = true;
         }
@@ -70,6 +70,10 @@ int main() {
             currentPlayerIndex = players.size() - 1;
         }
 
+    }
+
+    for (Player* player : players) {
+        delete player;
     }
 
     return 0;
