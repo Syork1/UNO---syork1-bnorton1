@@ -40,9 +40,9 @@ int main() {
     Deck deck(deckName);
     // Add players
     int numPlayers = getIntFromUser("How many players are there? Please enter an integer: ", 0, deck.getNumCards()/7 - 1);
-    vector<Player> players = {};
+    vector<Player*> players = {};
     for (int i = 0; i < numPlayers; ++i) {
-        players.push_back(Player(deck, STARTING_HAND_SIZE));
+        players.push_back(new Player(deck, STARTING_HAND_SIZE));
     }
     // Add bots
     int botsNeeded = 0; // Total players + bots must be 2 or more
@@ -50,15 +50,15 @@ int main() {
     int numBots = getIntFromUser("How many bots would you like? Please enter an integer: ", botsNeeded, deck.getNumCards()/7 - 1 - numPlayers);
     for (int i = 0; i < numBots; ++i) {
         int botType = getIntFromUser("What kind of bot do you want? Smart [0], Dumb [1], Random [2], or Cheat [3]: ", 0, 3);
-        if (botType == 0) players.push_back(SmartBot(deck, STARTING_HAND_SIZE));
-        else if (botType == 1) players.push_back(DumbBot(deck, STARTING_HAND_SIZE));
-        else if (botType == 2) players.push_back(RandomBot(deck, STARTING_HAND_SIZE));
-        else players.push_back(CheatBot(deck, STARTING_HAND_SIZE));
+        if (botType == 0) players.push_back(new SmartBot(deck, STARTING_HAND_SIZE));
+        else if (botType == 1) players.push_back(new DumbBot(deck, STARTING_HAND_SIZE));
+        else if (botType == 2) players.push_back(new RandomBot(deck, STARTING_HAND_SIZE));
+        else players.push_back(new CheatBot(deck, STARTING_HAND_SIZE));
     }
 
     // Main game loop
     while (!winner) {
-        players[currentPlayerIndex].takeTurn(currentPlayerIndex + 1);
+        players[currentPlayerIndex]->takeTurn(currentPlayerIndex + 1);
 
         if (deck.getNumCards() == 0) deck.reshuffle();
 
@@ -68,7 +68,7 @@ int main() {
             Player::skipped = true;
         }
 
-        if (players[currentPlayerIndex].getHandSize() == 0) {
+        if (players[currentPlayerIndex]->getHandSize() == 0) {
             cout << "Player" << currentPlayerIndex + 1 << " wins!" << endl;
             winner = true;
         }
