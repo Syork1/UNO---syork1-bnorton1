@@ -12,6 +12,8 @@
 class DumbBot : public Player{
 public:
 
+    DumbBot(Deck& deck, int startingHandSize);
+
     /*
      * takeTurn
      * Requires: nothing
@@ -21,7 +23,7 @@ public:
      */
     void takeTurn(unsigned long playerNum) override;
 
-    DumbBot(Deck& deck, int startingHandSize);
+
 
 private:
 
@@ -33,7 +35,7 @@ private:
      * Modifies: nothing
      * Effects: activates the effects of a played skip, reverse, draw 2, or draw 4.
      */
-    void activateCardEffects(Card card);
+    void activateCardEffects(Card& card) override;
 };
 
 

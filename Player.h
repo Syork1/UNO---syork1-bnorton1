@@ -86,7 +86,7 @@ protected:
      * Modifies:
      * Effects: Activates a played card's effect (i.e. draw 2, skip, etc).
      */
-    void activateCardEffects(Card card);
+    virtual void activateCardEffects(Card& card);
 };
 
 
