@@ -17,6 +17,7 @@ void RandomBot::takeTurn(unsigned long playerNum) {
     }
 
     if (!skipped) {
+        playableCardIndexes.clear();
         while (playableCardIndexes.empty()) { // while there are no playable cards,
 
             for (int i = 0; i < hand.size(); ++i) { // add all playable cards to a playableCards
@@ -24,7 +25,7 @@ void RandomBot::takeTurn(unsigned long playerNum) {
                     playableCardIndexes.push_back(i);
                 }
             }
-            if (!playableCardIndexes.empty()) { // if there are no playable cards, draw a card
+            if (playableCardIndexes.empty()) { // if there are no playable cards, draw a card
                 drawCard(1);
             }
         }
@@ -32,9 +33,9 @@ void RandomBot::takeTurn(unsigned long playerNum) {
         int index = rand() % playableCardIndexes.size();
         Card playedCard = hand[playableCardIndexes[index]];
         hand.erase(hand.begin() + playableCardIndexes[index]);
+        activateCardEffects(playedCard);
 
-        cout << "Player " << playerNum << " played a " << playedCard.getColor() << " " <<
-            playedCard.getNumber() << "!" << endl;
+        cout << "Player " << playerNum << " played:\n" << playedCard << endl;
         deck.playCard(playedCard);
 
 
