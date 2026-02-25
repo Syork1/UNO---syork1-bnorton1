@@ -7,6 +7,9 @@
 CheatBot::CheatBot(Deck& deck, int startingHandSize) : Player(deck, startingHandSize) {}
 
 void CheatBot::takeTurn(unsigned long playerNum) {
+    //iterate through hand, checking if each card is playable and choosing the best one to play
+    //(look up the best way to play uno strategically)
+    //if it has no playable cards, draws cards until it has one
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);
         cout << "Player " << playerNum <<  " drew " << cardsToDraw << " cards!" << endl;
@@ -14,107 +17,54 @@ void CheatBot::takeTurn(unsigned long playerNum) {
     }
 
     if (!skipped) {
-        Card playedCard;
-        bool cardPlayed = false;
-
-        while (playableCardIndexes.empty() && !cardPlayed) { // while there are no playable cards,
-
-            for (int i = 0; i < hand.size(); ++i) { // add all playable cards to a playableCards
+        playableCardIndexes.clear();
+        // Build list of playable cards; draw if none, or cheat randomly
+        while (playableCardIndexes.empty()) {
+            for (int i = 0; i < hand.size(); ++i) {
                 if (hand[i].playable(deck.getCurrent())) {
                     playableCardIndexes.push_back(i);
                 }
             }
-            if (!playableCardIndexes.empty()) { // if there are no playable cards, 10% chance
-                if ((rand() % 10) == 9) {       // to cheat and play a random card, then draws a card
-                    playedCard = hand[0];       // if a card wasn't cheated in
-                    cardPlayed = true;
-                }
-                else {
+
+            if (playableCardIndexes.empty()) {
+                if (rand() % 10 == 9) {
+                    // Cheat: pick a random card from hand anyway
+                    int cheatIndex = rand() % hand.size();
+                    playableCardIndexes.push_back(cheatIndex);
+                    cout << "CheatBot " << playerNum << " is cheating!" << endl;
+                } else {
                     drawCard(1);
                 }
-
             }
         }
+        Card playedCard;
+        bool cardPlayed = false;
 
-        int reds = 0;
-        int yellows = 0;
-        int greens = 0;
-        int blues = 0;
 
+
+        int colorCount[4] = {0,0,0,0};
         for (int i : playableCardIndexes) {
-            switch (hand[i].getColor()) {
-                case 0: {
-                    reds++;
-                    break;
-                }
-                case 1: {
-                    yellows++;
-                    break;
-                }
-                case 2: {
-                    greens++;
-                    break;
-                }
-                case 3: {
-                    blues++;
-                    break;
-                }
-            }
+            int c = hand[i].getColor();
+            if (c >= 0 && c <= 3) colorCount[c]++;
         }
 
 
-        if (reds >= yellows && reds >= greens && reds >= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Red && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        else if (yellows >= reds && yellows >= greens && yellows >= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Yellow && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        else if (greens >= reds && greens >= yellows && greens >= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Green && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        else if (blues >= reds && blues >= yellows && blues >= greens) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Blue && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        // if hand has only wilds, play one
+        int chosenIndex = playableCardIndexes[0];
+        int maxCount = -1;
         for (int i : playableCardIndexes) {
-            if (hand[i].getColor() == Card::Wild) {
-                playedCard = hand[playableCardIndexes[i]];
-                hand.erase(hand.begin() + playableCardIndexes[i]);
-                cardPlayed = true;
-                break;
+            int c = hand[i].getColor();
+            if (c >= 0 && c <= 3 && colorCount[c] > maxCount) {
+                chosenIndex = i;
+                maxCount = colorCount[c];
             }
         }
-        cout << "Player " << playerNum << " played a " << playedCard << " !" << endl;
+
+        playedCard = hand[chosenIndex];
+        hand.erase(hand.begin() + chosenIndex);
+        activateCardEffects(playedCard);
+
+        cout << "Player " << playerNum << " played:\n" << playedCard << endl;
         deck.playCard(playedCard);
-
 
 
     } else {

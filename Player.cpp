@@ -87,17 +87,21 @@ int Player::getPlayableColor() {
     while (true) {
         cout << "Choose the index of the new color" << endl;
         cout << "Red = 0, Yellow = 1, Green = 2, Blue = 3" << endl;
-        getline(cin, input);  //read entire line
+        if (!getline(cin, input)) {
+            cin.clear();
+            cin.ignore(10000,'\n');
+            continue;  // skip if input fails
+        }
 
         stringstream ss(input);
-
-        if (ss >> number && number < 4 && number >= 0) {  //checks if input is valid int
+        if (ss >> number && ss.eof() && number >= 0 && number <= 3) {
             return number;
-            }
+        }
+
         if (input.empty()) {
-            cout << "No input. Enter a color (0-3): ";
+            cout << "No input. Enter a color (0-3): " << endl;
         } else {
-            cout << "Invalid input. Enter the index of a playable color: ";
+            cout << "Invalid input. Enter the index of a playable color: " << endl;
         }
         ss.clear();
     }

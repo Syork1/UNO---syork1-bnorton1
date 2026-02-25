@@ -17,6 +17,7 @@ void SmartBot::takeTurn(unsigned long playerNum) {
     }
 
     if (!skipped) {
+        playableCardIndexes.clear();
         while (playableCardIndexes.empty()) { // while there are no playable cards,
 
             for (int i = 0; i < hand.size(); ++i) { // add all playable cards to a playableCards
@@ -24,7 +25,7 @@ void SmartBot::takeTurn(unsigned long playerNum) {
                     playableCardIndexes.push_back(i);
                 }
             }
-            if (!playableCardIndexes.empty()) { // if there are no playable cards, draw a card
+            if (playableCardIndexes.empty()) { // if there are no playable cards, draw a card
                 drawCard(1);
             }
         }
@@ -33,84 +34,29 @@ void SmartBot::takeTurn(unsigned long playerNum) {
 
 
 
-        int reds = 0;
-        int yellows = 0;
-        int greens = 0;
-        int blues = 0;
-
+        int colorCount[4] = {0,0,0,0};
         for (int i : playableCardIndexes) {
-            switch (hand[i].getColor()) {
-                case 0: {
-                    reds++;
-                    break;
-                }
-                case 1: {
-                    yellows++;
-                    break;
-                }
-                case 2: {
-                    greens++;
-                    break;
-                }
-                case 3: {
-                    blues++;
-                    break;
-                }
-            }
+            int c = hand[i].getColor();
+            if (c >= 0 && c <= 3) colorCount[c]++;
         }
 
 
-        if (reds >= yellows && reds >= greens && reds >= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Red && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
+        int chosenIndex = playableCardIndexes[0];
+        int maxCount = -1;
+        for (int i : playableCardIndexes) {
+            int c = hand[i].getColor();
+            if (c >= 0 && c <= 3 && colorCount[c] > maxCount) {
+                chosenIndex = i;
+                maxCount = colorCount[c];
             }
         }
 
-        else if (yellows >= reds && yellows >= greens && yellows >= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Yellow && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
+        playedCard = hand[chosenIndex];
+        hand.erase(hand.begin() + chosenIndex);
+        activateCardEffects(playedCard);
 
-        else if (greens >= reds && greens >= yellows && greens >= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Green && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        else if (blues >= reds && blues >= yellows && blues >= greens) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Blue && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        for (int i : playableCardIndexes) { // if hand has a wild card, play it.
-            if (hand[i].getColor() == Card::Wild) {
-                playedCard = hand[playableCardIndexes[i]];
-                hand.erase(hand.begin() + playableCardIndexes[i]);
-                cardPlayed = true;
-                break;
-            }
-        }
-        cout << "Player " << playerNum << " played a " << playedCard << " !" << endl;
+        cout << "Player " << playerNum << " played:\n" << playedCard << endl;
         deck.playCard(playedCard);
-
 
 
     } else {

@@ -20,6 +20,7 @@ void DumbBot::takeTurn(unsigned long playerNum) {
     }
 
     if (!skipped) {
+        playableCardIndexes.clear();
         while (playableCardIndexes.empty()) { // while there are no playable cards,
 
             for (int i = 0; i < hand.size(); ++i) { // add all playable cards to a playableCards
@@ -27,7 +28,7 @@ void DumbBot::takeTurn(unsigned long playerNum) {
                     playableCardIndexes.push_back(i);
                 }
             }
-            if (!playableCardIndexes.empty()) { // if there are no playable cards, draw a card
+            if (playableCardIndexes.empty()) { // if there are no playable cards, draw a card
                 drawCard(1);
             }
         }
@@ -37,89 +38,42 @@ void DumbBot::takeTurn(unsigned long playerNum) {
             drawCard(1);
         }
 
+        // Try to play a Wild first
         Card playedCard;
         bool cardPlayed = false;
-
-        for (int i : playableCardIndexes) { // if hand has a wild card, play it.
+        for (int i : playableCardIndexes) {
             if (hand[i].getColor() == Card::Wild) {
-                playedCard = hand[playableCardIndexes[i]];
-                hand.erase(hand.begin() + playableCardIndexes[i]);
+                playedCard = hand[i];
+                hand.erase(hand.begin() + i);
                 cardPlayed = true;
                 break;
             }
         }
 
-        int reds = 0;
-        int yellows = 0;
-        int greens = 0;
-        int blues = 0;
-
+        // If no Wild, play the least common color
         if (!cardPlayed) {
+            int colorCount[4] = {0,0,0,0};
             for (int i : playableCardIndexes) {
-                switch (hand[i].getColor()) {
-                    case Card::Red: {
-                        reds++;
-                        break;
-                    }
-                    case Card::Yellow: {
-                        yellows++;
-                        break;
-                    }
-                    case Card::Green: {
-                        greens++;
-                        break;
-                    }
-                    case Card::Blue: {
-                        blues++;
-                        break;
-                    }
-                }
+                int c = hand[i].getColor();
+                if (c >= 0 && c <= 3) colorCount[c]++;
             }
-        }
 
+            // Find color with minimum count
+            int minColor = 0;
+            for (int c = 1; c < 4; ++c) {
+                if (colorCount[c] < colorCount[minColor]) minColor = c;
+            }
 
-        if (reds <= yellows && reds <= greens && reds <= blues) {
+            // Play first card with that color
             for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Red && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
+                if (hand[i].getColor() == minColor) {
+                    playedCard = hand[i];
+                    hand.erase(hand.begin() + i);
                     cardPlayed = true;
+                    break;
                 }
             }
         }
-
-        else if (yellows <= reds && yellows <= greens && yellows <= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Yellow && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        else if (greens <= reds && greens <= yellows && greens <= blues) {
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Green && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        else{
-            for (int i : playableCardIndexes) {
-                if (hand[i].getColor() == Card::Blue && !cardPlayed) {
-                    playedCard = hand[playableCardIndexes[i]];
-                    hand.erase(hand.begin() + playableCardIndexes[i]);
-                    cardPlayed = true;
-                }
-            }
-        }
-
-        cout << "Player " << playerNum << " played a " << playedCard << " !" << endl;
-        deck.playCard(playedCard);
 
 
 
