@@ -95,6 +95,5 @@ bool testBots() {
         cout << "FAILED Bot automatic play test case" << endl;
     }
 
-
     return passed;
 }
