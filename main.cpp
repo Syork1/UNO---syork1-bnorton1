@@ -19,15 +19,10 @@ int main() {
     bool winner = false; // true if somebody won
 
     Deck deck("standardDeck.csv");
-    //TODO: Make playable for more than 2 people
     //TODO: Add the option to use custom deck from an input file?
     //TODO: Add the option to make a custom deck?
     //TODO: Add the option to export deck settings?
-    // int numPlayers = getIntFromUser("How many players do you have? Please enter a positive integer: ", 0, )
-    // Player p1(deck, STARTING_HAND_SIZE, "p1");
-    // Player p2(deck, STARTING_HAND_SIZE, "p2");
 
-    // TODO: add a way to have more players - either from config file or prompt user
     int numPlayers = getIntFromUser("How many players are there? Please enter an integer: ", 0, deck.getNumCards()/7 - 1);
     vector<Player*> players = {};
     for (int i = 0; i < numPlayers; ++i) {

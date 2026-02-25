@@ -27,7 +27,6 @@ int main() {
 
 bool testCard() {
     bool passed = true;
-    // Sky Monster is abstract so we can only access it through the child classes
     Card c(0,0);
     Card c2(1,0);
     Card c3(0,1);
