@@ -27,22 +27,40 @@ int main() {
 
 bool testCard() {
     bool passed = true;
-    Card c(0,0);
-    Card c2(1,0);
-    Card c3(0,1);
-    if (!c.playable(c2) || !c.playable(c3)) {
+    Card red0(0,Card::Red);
+    Card red1(1,Card::Red);
+    Card yellow0(0,Card::Yellow);
+    Card wild(Card::WildCard, Card::Wild);
+    if (!red0.playable(red1)) {
         passed = false;
-        cout << "FAILED Card playability test case" << endl;
+        cout << "FAILED Card same color playability test case" << endl;
+    }
+    if (!red0.playable(yellow0)) {
+        passed = false;
+        cout << "FAILED Card same number playability test case" << endl;
+    }
+    if (!wild.playable(yellow0)) {
+        passed = false;
+        cout << "FAILED Card wild playability test case" << endl;
+    }
+    if (red1.playable(yellow0)) {
+        passed = false;
+        cout << "FAILED Card non-playability test case" << endl;
     }
     return passed;
 }
 
 bool testDeck() {
     bool passed = true;
-    Deck d("standardDeck.csv");
-    if (d.getNumCards() + d.getNumDiscards() != 108) {
+    Deck standard("standardDeck.csv");
+    Deck redZeros("allRedZeros.csv");
+    if (standard.getNumCards() + standard.getNumDiscards() != 108) {
         passed = false;
         cout << "FAILED Deck size test case" << endl;
+    }
+    if (redZeros.getCurrent().getColor() != Card::Red ||redZeros.getCurrent().getNumber() != Card::Zero) {
+        passed = false;
+        cout << "FAILED red zeros test case" << endl;
     }
 
     return passed;
@@ -54,8 +72,14 @@ bool testPlayer() {
     Player p(d, 7);
     if (p.getHandSize() != 7 || d.getNumCards() != 100) {
         passed = false;
+        cout << "FAILED Player starting hand test case" << endl;
+    }
+    p.drawCard(10);
+    if (p.getHandSize() != 17 || d.getNumCards() != 90) {
+        passed = false;
         cout << "FAILED Player draw test case" << endl;
     }
+
 
 
 
