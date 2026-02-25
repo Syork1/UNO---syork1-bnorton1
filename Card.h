@@ -22,7 +22,13 @@ public:
         Green = 2,
         Blue = 3,
         Wild = 4,
-        Purple = 5
+        Purple = 5,
+        Orange = 6,
+        Gold = 7,
+        Silver = 8,
+        Pink = 9,
+        Lime = 10,
+        Indigo = 11
     };
     enum number
     {

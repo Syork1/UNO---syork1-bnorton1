@@ -13,8 +13,8 @@ Deck::Deck(string filename) {
     ifstream fileIn;
     string stuff, val, temp;
     vector<string> row;
+    cout << "Using " << filename << endl;
     filename = "../Decks/" + filename;
-    cout << filename << endl;
     fileIn.open(filename);
     while (fileIn && fileIn.peek() != EOF) {
         getline(fileIn, stuff);
