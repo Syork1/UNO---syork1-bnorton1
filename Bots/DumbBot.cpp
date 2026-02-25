@@ -4,6 +4,8 @@
 
 #include "DumbBot.h"
 
+DumbBot::DumbBot(Deck& deck, int startingHandSize) : Player(deck, startingHandSize) {}
+
 void DumbBot::takeTurn(unsigned long playerNum) {
 //iterate through hand, checking if each card is playable and choosing one to play
 //(idk what is the worst way to play uno so we should look that up - maybe use best card first?)

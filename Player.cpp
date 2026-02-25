@@ -7,8 +7,8 @@
 bool Player::skipped = false;
 int Player::cardsToDraw = 0;
 
-Player::Player(Deck& deck, int StartingHandSize) : deck(deck) {
-    drawCard(StartingHandSize);
+Player::Player(Deck& deck, int startingHandSize) : deck(deck) {
+    drawCard(startingHandSize);
 }
 
 void Player::drawCard(int amount) {

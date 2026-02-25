@@ -4,6 +4,8 @@
 
 #include "RandomBot.h"
 
+RandomBot::RandomBot(Deck& deck, int startingHandSize) : Player(deck, startingHandSize) {}
+
 void RandomBot::takeTurn(unsigned long playerNum) {
     //iterate through hand, checking if each card is playable and choosing a random playable card
     //if it has no playable cards, draws cards until it does then plays that one

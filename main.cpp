@@ -2,6 +2,10 @@
 #include <sstream>
 #include "Deck.h"
 #include "Player.h"
+#include "Bots/SmartBot.h"
+#include "Bots/DumbBot.h"
+#include "Bots/RandomBot.h"
+#include "Bots/CheatBot.h"
 
 using namespace std;
 
@@ -9,6 +13,7 @@ int getIntFromUser(const string& message, const int& low, const int& high);
 
 int main() {
     constexpr unsigned int STARTING_HAND_SIZE = 7;
+    constexpr unsigned int MIN_TOTAL_PLAYERS = 2;
     unsigned long currentPlayerIndex = 0;
     bool reversed = false; // true if reversed
     bool winner = false; // true if somebody won
@@ -28,7 +33,16 @@ int main() {
     for (int i = 0; i < numPlayers; ++i) {
         players.push_back(Player(deck, STARTING_HAND_SIZE));
     }
-
+    int botsNeeded = 0;
+    if (numPlayers <2) botsNeeded = MIN_TOTAL_PLAYERS - numPlayers;
+    int numBots = getIntFromUser("How many bots would you like? Please enter an integer: ", botsNeeded, deck.getNumCards()/7 - 1 - numPlayers);
+    for (int i = 0; i < numBots; ++i) {
+        int botType = getIntFromUser("What kind of bot do you want? Smart [0], Dumb [1], Random [2], or Cheat [3]: ", 0, 3);
+        if (botType == 0) players.push_back(SmartBot(deck, STARTING_HAND_SIZE));
+        if (botType == 1) players.push_back(DumbBot(deck, STARTING_HAND_SIZE));
+        if (botType == 2) players.push_back(RandomBot(deck, STARTING_HAND_SIZE));
+        else players.push_back(CheatBot(deck, STARTING_HAND_SIZE));
+    }
 
     while (!winner) {
         players[currentPlayerIndex].takeTurn(currentPlayerIndex + 1);

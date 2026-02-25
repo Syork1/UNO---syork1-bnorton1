@@ -45,6 +45,10 @@ int Deck::getNumCards() {
     return deck.size();
 }
 
+int Deck::getNumDiscards() {
+    return discard.size();
+}
+
 Card Deck::getCurrent() const {
     return current;
 }
@@ -52,7 +56,9 @@ Card Deck::getCurrent() const {
 void Deck::reshuffle(){
     // deck.insert(deck.end(), discard.begin(), discard.end());
     deck = cardShuffle(discard);
+    Card temp = discard[discard.size() - 1];
     discard.clear();
+    discard.push_back(temp);
     // shuffle(deck.begin(), deck.end(), default_random_engine(seed));
 }
 
@@ -62,7 +68,6 @@ Card Deck::drawCard() {
         cout << "No more cards to draw!" << endl;
     } else if (deck.empty()){
         reshuffle();
-        drawCard();
     }
 
     Card drawnCard = deck.back(); // get the top card

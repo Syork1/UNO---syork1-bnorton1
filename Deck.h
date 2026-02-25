@@ -59,6 +59,7 @@ public:
     void playCard(Card& card);
 
     int getNumCards();
+    int getNumDiscards();
 
     /*
     * getCurrent

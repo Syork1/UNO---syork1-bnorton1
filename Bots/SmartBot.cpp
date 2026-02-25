@@ -4,6 +4,8 @@
 
 #include "SmartBot.h"
 
+SmartBot::SmartBot(Deck& deck, int startingHandSize) : Player(deck, startingHandSize) {}
+
 void SmartBot::takeTurn(unsigned long playerNum) {
     //iterate through hand, checking if each card is playable and choosing the best one to play
     //(look up the best way to play uno strategically)
@@ -119,12 +121,11 @@ void SmartBot::takeTurn(unsigned long playerNum) {
 }
 
 void SmartBot::activateCardEffects(Card card) {
-    if (card.getNumber() == Card::Skip || card.getNumber() == Card::Reverse) {
-        //TODO: actually implement reverses (in 2 player they do the same thing as skips)
+    if (card.getNumber() == Card::Skip) {
         skipped = true;
     } else if (card.getNumber() == Card::DrawTwo || card.getNumber() == Card::DrawFour) {
         //set CardsToDraw to 2 if draw 2 was played, or 4 if draw 4 was played.
-        cardsToDraw = card.getNumber() - 10;  //TODO: make this less stupid if you want
+        cardsToDraw = card.getNumber() - 10;  //TODO: make this less stupid if you want. Nah I'm good.
     }
     if (card.getColor() == Card::Wild) {
         card.setColor(rand() % 4);

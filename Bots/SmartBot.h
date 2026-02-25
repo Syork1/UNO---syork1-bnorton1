@@ -1,6 +1,3 @@
-//
-// Created by Ben Norton on 2/22/26.
-//
 
 #ifndef M2OEP_BNORTON1_SYORK1_SMARTBOT_H
 #define M2OEP_BNORTON1_SYORK1_SMARTBOT_H
@@ -20,6 +17,8 @@ public:
      * color you have the most of, or a wild card if it's all you have left.
      */
     void takeTurn(unsigned long playerNum);
+
+    SmartBot(Deck& deck, int startingHandSize);
 
 private:
 

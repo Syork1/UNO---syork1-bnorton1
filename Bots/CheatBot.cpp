@@ -4,6 +4,8 @@
 
 #include "CheatBot.h"
 
+CheatBot::CheatBot(Deck& deck, int startingHandSize) : Player(deck, startingHandSize) {}
+
 void CheatBot::takeTurn(unsigned long playerNum) {
     if (cardsToDraw>0) {
         drawCard(cardsToDraw);

@@ -20,6 +20,8 @@ public:
      */
     void takeTurn(unsigned long playerNum);
 
+    CheatBot(Deck& deck, int startingHandSize);
+
 private:
 
     vector<int> playableCardIndexes; // vector of the hand indexes of all currently playable cards

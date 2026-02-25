@@ -26,7 +26,7 @@ public:
      * Modifies:
      * Effects: draws a number of cards equal to StartingHandSize and selects deck to draw from
      */
-    Player(Deck& deck, int StartingHandSize);
+    Player(Deck& deck, int startingHandSize);
 
     /*
      * drawCard
