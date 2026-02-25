@@ -4,7 +4,9 @@
 
 #include "DumbBot.h"
 
-DumbBot::DumbBot(Deck& deck, int startingHandSize) : Player(deck, startingHandSize) {}
+DumbBot::DumbBot(Deck& deck, int startingHandSize) : Player(deck, startingHandSize) {
+    playableCardIndexes = {};
+}
 
 void DumbBot::takeTurn(unsigned long playerNum) {
 //iterate through hand, checking if each card is playable and choosing one to play

@@ -43,7 +43,7 @@ public:
      * Effects: Prints hand, allows you to draw new cards
      * and allows you to play one card (if not skipped).
      */
-    void takeTurn(unsigned long playerNum);
+    virtual void takeTurn(unsigned long playerNum);
 
     /*
      * getHandSize

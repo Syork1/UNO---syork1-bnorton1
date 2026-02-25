@@ -1,5 +1,7 @@
 #include <iostream>
+#include <fstream>
 #include <sstream>
+#include <iomanip>
 #include "Deck.h"
 #include "Player.h"
 #include "Bots/SmartBot.h"
@@ -12,38 +14,49 @@ using namespace std;
 int getIntFromUser(const string& message, const int& low, const int& high);
 
 int main() {
+    cout << "Welcome to Uno!" << endl;
     constexpr unsigned int STARTING_HAND_SIZE = 7;
     constexpr unsigned int MIN_TOTAL_PLAYERS = 2;
     unsigned long currentPlayerIndex = 0;
     bool reversed = false; // true if reversed
     bool winner = false; // true if somebody won
-
-    Deck deck("standardDeck.csv");
-    //TODO: Make playable for more than 2 people
-    //TODO: Add the option to use custom deck from an input file?
-    //TODO: Add the option to make a custom deck?
-    //TODO: Add the option to export deck settings?
-    // int numPlayers = getIntFromUser("How many players do you have? Please enter a positive integer: ", 0, )
-    // Player p1(deck, STARTING_HAND_SIZE, "p1");
-    // Player p2(deck, STARTING_HAND_SIZE, "p2");
-
-    // TODO: add a way to have more players - either from config file or prompt user
+    // Select and initialize deck
+    string deckName = "standardDeck.csv";
+    int deckPref = getIntFromUser("Please enter [0] to use the standard deck or [1] to view deck options: ", 0, 1);
+    if (deckPref == 1) {
+        // List custom deck names
+        ifstream deckIn("../Decks/decks.txt");
+        string name;
+        vector<string> deckNames;
+        while (getline(deckIn, name)) {
+            deckNames.push_back(name);
+        }
+        for (int i = 0; i < deckNames.size(); ++i) {
+            cout << right << setw(4) << i + 1 << ". " << deckNames[i] << endl;
+        }
+        int deckSelect = getIntFromUser("Please enter the index of the deck you would like to use: ", 0, deckNames.size());
+        deckName = deckNames[deckSelect - 1];
+    }
+    Deck deck(deckName);
+    // Add players
     int numPlayers = getIntFromUser("How many players are there? Please enter an integer: ", 0, deck.getNumCards()/7 - 1);
     vector<Player> players = {};
     for (int i = 0; i < numPlayers; ++i) {
         players.push_back(Player(deck, STARTING_HAND_SIZE));
     }
-    int botsNeeded = 0;
+    // Add bots
+    int botsNeeded = 0; // Total players + bots must be 2 or more
     if (numPlayers <2) botsNeeded = MIN_TOTAL_PLAYERS - numPlayers;
     int numBots = getIntFromUser("How many bots would you like? Please enter an integer: ", botsNeeded, deck.getNumCards()/7 - 1 - numPlayers);
     for (int i = 0; i < numBots; ++i) {
         int botType = getIntFromUser("What kind of bot do you want? Smart [0], Dumb [1], Random [2], or Cheat [3]: ", 0, 3);
         if (botType == 0) players.push_back(SmartBot(deck, STARTING_HAND_SIZE));
-        if (botType == 1) players.push_back(DumbBot(deck, STARTING_HAND_SIZE));
-        if (botType == 2) players.push_back(RandomBot(deck, STARTING_HAND_SIZE));
+        else if (botType == 1) players.push_back(DumbBot(deck, STARTING_HAND_SIZE));
+        else if (botType == 2) players.push_back(RandomBot(deck, STARTING_HAND_SIZE));
         else players.push_back(CheatBot(deck, STARTING_HAND_SIZE));
     }
 
+    // Main game loop
     while (!winner) {
         players[currentPlayerIndex].takeTurn(currentPlayerIndex + 1);
 

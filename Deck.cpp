@@ -14,6 +14,7 @@ Deck::Deck(string filename) {
     string stuff, val, temp;
     vector<string> row;
     filename = "../Decks/" + filename;
+    cout << filename << endl;
     fileIn.open(filename);
     while (fileIn && fileIn.peek() != EOF) {
         getline(fileIn, stuff);

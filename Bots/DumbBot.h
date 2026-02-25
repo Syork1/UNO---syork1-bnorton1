@@ -19,7 +19,7 @@ public:
      * Effects: 10% chance to draw a card and repeat this chance at the start of its turn.
      * Plays wild cards first, then the color you have the least of.
      */
-    void takeTurn(unsigned long playerNum);
+    void takeTurn(unsigned long playerNum) override;
 
     DumbBot(Deck& deck, int startingHandSize);
 
