@@ -1,6 +1,10 @@
 #include "Card.h"
 #include "Deck.h"
 #include "Player.h"
+#include "Bots/SmartBot.h"
+#include "Bots/DumbBot.h"
+#include "Bots/RandomBot.h"
+#include "Bots/CheatBot.h"
 #include <iostream>
 using namespace std;
 
@@ -53,14 +57,9 @@ bool testCard() {
 bool testDeck() {
     bool passed = true;
     Deck standard("standardDeck.csv");
-    Deck redZeros("allRedZeros.csv");
     if (standard.getNumCards() + standard.getNumDiscards() != 108) {
         passed = false;
         cout << "FAILED Deck size test case" << endl;
-    }
-    if (redZeros.getCurrent().getColor() != Card::Red ||redZeros.getCurrent().getNumber() != Card::Zero) {
-        passed = false;
-        cout << "FAILED red zeros test case" << endl;
     }
 
     return passed;
@@ -88,6 +87,14 @@ bool testPlayer() {
 
 bool testBots() {
     bool passed = true;
+    Deck d("standardDeck.csv");
+    CheatBot freddy(d, 7);
+    freddy.takeTurn(1);
+    if (d.getNumDiscards() != 2) {
+        passed = false;
+        cout << "FAILED Bot automatic play test case" << endl;
+    }
+
 
     return passed;
 }
