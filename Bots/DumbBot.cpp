@@ -26,9 +26,6 @@ void DumbBot::takeTurn(unsigned long playerNum) {
                 }
             }
             if (!playableCardIndexes.empty()) { // if there are no playable cards, draw a card
-                if(rand() % 10 == 0){
-                deck.playCard(hand[0]);
-                }
                 drawCard(1);
             }
         }
